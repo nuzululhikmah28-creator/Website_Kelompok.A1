@@ -1,0 +1,415 @@
+/* =============================================
+   RESET & VARIABEL
+   ============================================= */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+    --blue:       #0f4c81;
+    --blue-light: #1a6ab8;
+    --blue-pale:  #e8f1fb;
+    --white:      #ffffff;
+    --gray-bg:    #f5f7fa;
+    --gray-text:  #555;
+    --radius:     12px;
+    --shadow:     0 4px 20px rgba(15, 76, 129, 0.12);
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    color: #333;
+    background: #fff;
+}
+
+/* =============================================
+   NAVBAR
+   ============================================= */
+.top-navbar {
+    width: 100%;
+    height: 80px;
+    background: var(--blue);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 40px;
+    position: fixed;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar-left img {
+    width: 150px;
+    height: auto;
+}
+
+.navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Burger button */
+#burger-btn {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 26px;
+    cursor: pointer;
+    padding: 5px 10px;
+}
+
+/* Login / Daftar button */
+.btn-login {
+    background: white;
+    color: var(--blue);
+    padding: 8px 20px;
+    border-radius: 50px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+}
+.btn-login:hover {
+    background: var(--blue-light);
+    color: white;
+}
+
+/* Logout button */
+.btn-logout {
+    display: block;
+    background: #e74c3c;
+    color: white !important;
+    padding: 8px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 0.85rem;
+    text-align: center;
+    transition: background 0.2s;
+}
+.btn-logout:hover { background: #c0392b; }
+
+/* Profile dropdown */
+.profile-dropdown {
+    position: relative;
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: white;
+}
+
+.user-name {
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.profile-img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(255,255,255,0.5);
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: calc(100% + 10px);
+    background: white;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    min-width: 130px;
+    overflow: hidden;
+    z-index: 999;
+}
+
+.profile-dropdown:hover .dropdown-content {
+    display: block;
+}
+
+/* =============================================
+   SIDEBAR
+   ============================================= */
+#sidebar {
+    height: 100%;
+    width: 0;
+    position: fixed;
+    z-index: 9999;
+    top: 0;
+    left: 0;
+    background-color: var(--blue);
+    overflow-x: hidden;
+    transition: width 0.3s ease;
+    padding-top: 80px;
+}
+
+#sidebar a {
+    padding: 15px 25px;
+    text-decoration: none;
+    display: block;
+    color: white;
+    font-size: 1rem;
+    transition: background 0.2s;
+    white-space: nowrap;
+}
+
+#sidebar a:hover { background: rgba(255,255,255,0.1); }
+
+#close-btn {
+    position: absolute;
+    top: 10px;
+    right: 25px;
+    font-size: 30px;
+    color: white;
+    background: none;
+    border: none;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.sidebar-menu { margin-top: 10px; }
+
+/* =============================================
+   HEADER / HERO
+   ============================================= */
+header {
+    margin-top: 80px; /* offset fixed navbar */
+    background: linear-gradient(135deg, var(--blue) 0%, var(--blue-light) 100%);
+    color: white;
+    text-align: center;
+    padding: 80px 20px 60px;
+}
+
+.hero-logo {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid rgba(255,255,255,0.4);
+    margin-bottom: 20px;
+}
+
+header h1 {
+    font-size: 2.8rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    letter-spacing: -0.5px;
+}
+
+header p {
+    font-size: 1.15rem;
+    max-width: 600px;
+    margin: 0 auto;
+    opacity: 0.9;
+    line-height: 1.6;
+}
+
+/* =============================================
+   CONTAINER & SECTION TITLES
+   ============================================= */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+h2 {
+    font-size: 1.9rem;
+    color: var(--blue);
+    text-align: center;
+    margin-bottom: 40px;
+    position: relative;
+}
+
+h2::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background: var(--blue-light);
+    border-radius: 2px;
+    margin: 12px auto 0;
+}
+
+/* =============================================
+   CARD GRID & CARDS
+   ============================================= */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 24px;
+}
+
+.card {
+    background: white;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 28px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px rgba(15, 76, 129, 0.18);
+}
+
+.card h3 {
+    font-size: 1.05rem;
+    color: var(--blue);
+    line-height: 1.4;
+}
+
+.card p {
+    font-size: 0.92rem;
+    color: var(--gray-text);
+    line-height: 1.6;
+    flex: 1;
+}
+
+/* =============================================
+   TOMBOL
+   ============================================= */
+.main-btn {
+    display: inline-block;
+    background: var(--blue);
+    color: white;
+    padding: 11px 24px;
+    border-radius: 50px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    text-align: center;
+}
+
+.main-btn:hover {
+    background: var(--blue-light);
+    transform: translateY(-1px);
+}
+
+.learn-more {
+    display: inline-block;
+    background: var(--blue-pale);
+    color: var(--blue);
+    padding: 9px 20px;
+    border-radius: 50px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s;
+    text-align: center;
+}
+
+.learn-more:hover {
+    background: var(--blue);
+    color: white;
+}
+
+/* =============================================
+   CONTENT BOX (Skrining & Kuis)
+   ============================================= */
+.content-box {
+    background: var(--gray-bg);
+    border-radius: var(--radius);
+    padding: 30px;
+    position: relative;
+}
+
+/* Lock overlay untuk fitur yang butuh login */
+.locked {
+    filter: blur(4px);
+    pointer-events: none;
+    user-select: none;
+}
+
+.lock-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(2px);
+    border-radius: var(--radius);
+    z-index: 10;
+}
+
+/* =============================================
+   FORM ULASAN
+   ============================================= */
+.content-box form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.content-box form label {
+    font-weight: 600;
+    color: var(--blue);
+}
+
+.content-box form select,
+.content-box form textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border: 2px solid #dde3ed;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    transition: border-color 0.2s;
+    background: white;
+    resize: vertical;
+}
+
+.content-box form select:focus,
+.content-box form textarea:focus {
+    outline: none;
+    border-color: var(--blue-light);
+}
+
+/* =============================================
+   ALERT
+   ============================================= */
+.alert {
+    padding: 20px;
+    background: var(--blue-pale);
+    border-radius: var(--radius);
+    text-align: center;
+    color: var(--blue);
+    font-weight: 500;
+    border-left: 4px solid var(--blue);
+}
+
+/* =============================================
+   RESPONSIF
+   ============================================= */
+@media (max-width: 768px) {
+    .top-navbar { padding: 0 20px; }
+
+    .navbar-right .btn-login,
+    .navbar-right .profile-dropdown { display: none; }
+
+    #burger-btn { display: block; }
+
+    header h1 { font-size: 2rem; }
+    header p  { font-size: 1rem; }
+
+    .card-grid { grid-template-columns: 1fr 1fr; }
+
+    .content-box { padding: 20px 15px; }
+}
+
+@media (max-width: 500px) {
+    .card-grid { grid-template-columns: 1fr; }
+    header h1  { font-size: 1.7rem; }
+}
